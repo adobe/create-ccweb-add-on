@@ -53,11 +53,6 @@ export declare class ActivePageNode extends PageNode {
      */
     get artboards(): ArtboardList;
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Helper to recursively traverse *all* the exposed scenegraph content within the subtree of this node.
      * Every container node and every leaf node will be visited via a pre-order tree traversal.
      * Although once called the list of direct descendants is static, changes to further descendants may appear while
@@ -68,11 +63,6 @@ export declare class ActivePageNode extends PageNode {
      */
     get allDescendants(): Readonly<Iterable<VisualNode>>;
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Helper to process all text content that is found as part of or within this node. This can be hard to do correctly
      * via manual tree traversal since multiple {@link ThreadedTextNode} can share a single {@link TextContentModel}.
      *
@@ -84,11 +74,6 @@ export declare class ActivePageNode extends PageNode {
      */
     get allTextContent(): Readonly<Iterable<TextContent>>;
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Returns true if the given node is part of this page's visual content (i.e. within its subtree).
      */
     hasDescendant(node: VisualNode): boolean;
@@ -258,11 +243,6 @@ export declare class ArtboardNode extends VisualNode implements Readonly<IRectan
      */
     get allChildren(): Readonly<Iterable<Node>>;
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Helper to recursively traverse *all* the exposed scenegraph content within the subtree of this node.
      * Every container node and every leaf node will be visited via a pre-order tree traversal.
      * Although once called the list of direct descendants is static, changes to further descendants may appear while
@@ -1182,11 +1162,6 @@ export declare const fonts: ExpressFontsWrapper;
  */
 export declare class GridCellNode extends Node implements IMediaContainerNode {
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Proxy resizing of the MediaRectangleNode *inside* this grid cell. The enclosing grid layout keeps
      * the crop window (and thus the overall GridCellNode/MediaContainerNode bounds) fixed in position.
      * *Warning:* This will not change the bounds reported by this GridCellNode itself.
@@ -1542,11 +1517,6 @@ export declare class MediaContainerNode extends Node implements IMediaContainerN
      */
     replaceMedia(media: BitmapImage): void;
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Replace the current media with an edited version of the same media while preserving existing filter effects,
      * per-element metadata, and asset provenance.
      *
@@ -1556,12 +1526,14 @@ export declare class MediaContainerNode extends Node implements IMediaContainerN
      * The original per-element metadata (i.e., node.addOnData) and provenance (including attribution IDs, author
      * information, source information such as Adobe Stock) are preserved.
      *
-     * If the new image has the same aspect ratio as the original, the previous image’s crop settings
+     * If the new image has the same aspect ratio as the original, the previous image's crop settings
      * remain unchanged.
      *
      * @param blob - A blob containing the transformed bitmap derived from the current media.
+     * @param options - Options controlling how the media is replaced.
      * @param options.preserveCutoutFilter - If true, preserves the existing cutout filter from
      * the current media.
+     * @throws If the current media is not a bitmap image.
      * @throws If the current media has been generated or modified by generative AI.
      */
     replaceMediaWithEditedImage(blob: Blob, options: ReplaceMediaWithEditedImageOptions): Promise<void>;
@@ -1619,11 +1591,6 @@ declare class Node extends VisualNode implements INodeBounds {
      */
     get allChildren(): Readonly<Iterable<Node>>;
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Helper to recursively traverse *all* the exposed scenegraph content within the subtree of this node.
      * Every container node and every leaf node will be visited via a pre-order tree traversal.
      * Although once called the list of direct descendants is static, changes to further descendants may appear while
@@ -2089,11 +2056,6 @@ declare interface RemoveListStyleInput extends BaseParagraphListStyle {
 }
 
 /**
- * <InlineAlert slots="text" variant="warning"/>
- *
- * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
- *
- * @experimental
  * Options for {@link MediaContainerNode.replaceMediaWithEditedImage}.
  */
 export declare interface ReplaceMediaWithEditedImageOptions {
@@ -2427,14 +2389,10 @@ declare enum TextAlignment {
 }
 
 /**
- * <InlineAlert slots="text" variant="warning"/>
- *
- * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
- *
- * @experimental
  * The values yielded by {@link VisualNode.allTextContent} and {@link ActivePageNode.allTextContent}.
  */
 export declare interface TextContent {
+    /** The text content model that the visible ranges and visible text below belong to. */
     textContentModel: TextContentModel;
     /**
      * An unsorted list of the subranges of the related text content model that are visible within the node.
@@ -2946,11 +2904,6 @@ export declare class VisualNode extends BaseNode implements IVisualNodeBounds {
      */
     get visualRoot(): VisualNode;
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Helper to recursively traverse *all* the exposed scenegraph content within the subtree of this node.
      * Every container node and every leaf node will be visited via a pre-order tree traversal.
      * Although once called the list of direct descendants is static, changes to further descendants may appear while
@@ -2961,11 +2914,6 @@ export declare class VisualNode extends BaseNode implements IVisualNodeBounds {
      */
     get allDescendants(): Readonly<Iterable<VisualNode>>;
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Helper to process all text content that is found as part of or within this node. This can be hard to do correctly
      * via manual tree traversal since multiple {@link ThreadedTextNode} can share a single {@link TextContentModel}.
      *
@@ -2977,11 +2925,6 @@ export declare class VisualNode extends BaseNode implements IVisualNodeBounds {
      */
     get allTextContent(): Readonly<Iterable<TextContent>>;
     /**
-     * <InlineAlert slots="text" variant="warning"/>
-     *
-     * **IMPORTANT:** This is currently ***experimental only*** and should not be used in any add-ons you will be distributing until it has been declared stable. To use it, you will first need to set the `experimentalApis` flag to `true` in the [`requirements`](../../../manifest/index.md#requirements) section of the `manifest.json`.
-     *
-     * @experimental
      * Returns true if the given node is a descendant (i.e. within the subtree) of this node.
      * Returns false if passed `this` itself, as a node is not inside its own subtree.
      */
