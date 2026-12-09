@@ -4,6 +4,16 @@
             "packageName": "@adobe/ccweb-add-on-sdk-types",
             "comment": "Stabilize replaceMediaWithEditedImage, GridCellNode.resize, hasDescendant, allDescendants, allTextContent",
             "type": "minor"
+        },
+        {
+            "packageName": "@adobe/ccweb-add-on-sdk-types",
+            "comment": "Stabilize CurrentUser.identity()",
+            "type": "minor"
+        },
+        {
+            "packageName": "@adobe/ccweb-add-on-sdk-types",
+            "comment": "Document visitPages edit revert behavior and update ThreadedTextContentModel docs",
+            "type": "patch"
         }
     ],
     "packageName": "@adobe/ccweb-add-on-sdk-types"

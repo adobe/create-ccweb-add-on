@@ -1744,6 +1744,11 @@ export declare class PageList extends RestrictedItemList<PageNode> {
      * Use an `async` callback (or return a promise) so `visitPages` waits for all `await` work on each page before
      * moving on. Do not start async work without awaiting it as it may make the page inactive before your edits run.
      *
+     * If the user cancels the visit or your `callback` throws, the document edits made by your callbacks on all pages
+     * are reverted. A completed visit is a single undo step. The edits cannot be reverted if the document is edited
+     * outside the `callback` while the visit is running (for example, by the user or from your add-on's UI), or if
+     * another `visitPages` call runs at the same time, so always `await` a `visitPages` call before starting another.
+     *
      * @example
      * Call a UI iframe API to translate text on each page, then write the result back to the page (no `keepContentActiveDuringAsync` needed).
      * `panelUiProxy.translateText` is a method on your add-on's UI iframe proxy:
@@ -1772,7 +1777,8 @@ export declare class PageList extends RestrictedItemList<PageNode> {
      *      `async` callback so `visitPages` waits until your per-page work finishes.
      * @throws If the user cancels the visit via the progress dialog, rejects with an error where
      *      `err.name === constants.ErrorNames.userCancelled`. All other rejections originate from the
-     *      developer callback or an internal failure.
+     *      developer callback or an internal failure. In both cases, the visit's document edits are reverted, except
+     *      in the cases described above.
      */
     visitPages(pages: PageNode[], callback: (page: ActivePageNode) => void | Promise<void>): Promise<void>;
 
@@ -2768,8 +2774,8 @@ export declare enum TextStyleSource {
 
 /**
  * ThreadedTextContentModel represents a complete piece of text content that is split across multiple
- * {@link ThreadedTextNode} frames for display. This subclass provides a mutable {@link allFrames} list
- * that supports adding, removing, and reordering text frames.
+ * {@link ThreadedTextNode} frames for display. Use {@link ThreadedTextContentModel.frames} to access the list of display frames
+ * and add new ones via {@link ThreadedTextList.addFrame}.
  */
 export declare class ThreadedTextContentModel extends TextNodeContentModel {
     get allTextNodes(): Readonly<Iterable<ThreadedTextNode>>;
