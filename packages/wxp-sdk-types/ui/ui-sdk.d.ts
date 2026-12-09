@@ -764,8 +764,7 @@ export declare interface CurrentUser {
      */
     userId(): Promise<string>;
     /**
-     * @experimental - Experimental API
-     * Returns the current canonical user identity and any legacy user IDs consolidated into it.
+     * @returns the current canonical user identity and any legacy user IDs consolidated into it.
      */
     identity(): Promise<UserIdentity>;
 
